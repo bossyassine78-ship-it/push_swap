@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:08:18 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/17 16:31:55 by yael-hil        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:08:18 by username          #+#    #+#             */
+/*   Updated: 2026/12/19 15:33:25 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	*parse_input(char **argv, t_config *config, int *count)
 {
 	char	**args;
 	int		*stack_a;
-	int 	start;
+	int		start;
 
 	start = parse_flags(argv, config);
 	if (!start)
@@ -24,7 +24,7 @@ static int	*parse_input(char **argv, t_config *config, int *count)
 	args = normalize_args(&argv[start], count);
 	if (!args)
 		return (NULL);
-	stack_a = atoi_stack(*count, args);//--bench 778  99 00--simple 1 2 "11 22 " 3 "213 67 89"
+	stack_a = atoi_stack(*count, args);
 	free_args(args);
 	return (stack_a);
 }
@@ -61,11 +61,17 @@ static void	init_data(t_data *data)
 	}
 }
 
+static void	print_errors(int *value)
+{
+	free(*value);
+	write(2, "Error\n", 6);
+}
+
 int	main(int argc, char **argv)
 {
-	int			*value;
-	int			count;
-	t_data		data;
+	int		*value;
+	int		count;
+	t_data	data;
 
 	init_data(&data);
 	if (argc == 1)
@@ -78,27 +84,14 @@ int	main(int argc, char **argv)
 	}
 	if (!validate_numbers(value, count))
 	{
-		free(value);
-		write(2, "Error\n", 6);
+		print_errors(value);
 		return (1);
 	}
-	build_stack(&data.a, value, count)
-	free(value);
-}
-int build_stack(t_stack *stack,int *value, int count)
-{
-	int	i;
-	t_node *node;
-
-	i = 0;
-	node = NULL;
-	while (i < count)
+	if (!build_stack(&data.a, value, count))
 	{
-		node = new_node(value[i]);
-		if (!node)
-			return (free_stack(stack));
-		add_back(stack, node);
-		i++;
+		print_errors(value);
+		return (1);
 	}
-	return (1);
+	free(value);
+	free_stack(&data.a);
 }

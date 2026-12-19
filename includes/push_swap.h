@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:17:27 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/17 16:31:34 by yael-hil        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:17:27 by yael-hil          #+#    #+#             */
+/*   Updated: 2026/12/19 15:37:54 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,10 @@ typedef struct s_data
 	t_config config;
 	int		count[11];
 }	t_data;
-t_stack	*stack_new(int value);
-void	stack_add_back(t_stack **stack, t_stack *new);
-void	stack_add_front(t_stack **stack, t_stack *new);
-void	stack_clear(t_stack **stack);
+t_node	*new_node(int value);
+void	add_back(t_stack *stack, t_node *node);
+void	free_stack(t_stack *stack);
+int		build_stack(t_stack *stack, int *value, int count);
 /* Parsing */
 int		is_valid(const char *argv);
 int		parse_flags(char **argv, t_config *config);
