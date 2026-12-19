@@ -1,45 +1,44 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   stack_init.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/16 16:17:06 by yael-hil         #+#    #+#              */
+/*   Updated: 2026/12/17 16:31:52 by yael-hil        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void stack_prev(t_stack **stack, t_stack **link)
+t_node	*new_node(int value)
 {
-    (*stack)->prev = *link;
-    (*link)->next = *stack;
+	t_node	*node;
+
+	node = malloc(sizeof(t_node));
+	if (!node)
+		return (NULL);
+	node->value = value;
+	node->index = 0;
+	node->prev = node;
+	node->next = node;
+	return (node);
 }
 
-t_stack *stack_new(int value)
+void	add_back(t_stack *stack, t_node *node)
 {
-    t_stack *node;
-    node = malloc(sizeof(t_stack));
-    if (!node)
-        return (NULL);
-    node->value = value;
-    node->next = NULL;
-    node->prev = NULL;
-    return (node);
-}
+	t_node	*last;
 
-t_stack *stack(int *nodes, int numbers)
-{
-    int n = 0;
-    t_stack *stack;
-    t_stack *link;
-    t_stack *tmp;
-    t_stack *head;
-
-    while (n < numbers)
-    {
-        link = stack_new(nodes[n]);
-        if (n == 0)
-            head = link;
-        stack = stack_new(nodes[++n]);
-        stack_prev(&stack, &link);
-        if (n > 1 && link->prev == NULL)
-        {
-            link->prev = tmp;
-            tmp->next = link;
-        }
-        tmp = stack;
-        n++;
-    }
-    return (head);
+	if (stack->size == 0)
+		stack->head = node;
+	else
+	{
+		last = stack->head->prev;
+		last->next = node;
+		node->prev = last;
+		node->next = stack->head;
+		stack->head->prev = node;
+	}
+	stack->size++;
 }
