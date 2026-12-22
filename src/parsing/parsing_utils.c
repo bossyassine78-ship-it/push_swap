@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   parsing_utils.c                                   :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:08:11 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/17 16:31:45 by yael-hil        ###   ########.fr        */
+/*   Created: 2026/12/16 16:08:11 by username         #+#    #+#              */
+/*   Updated: 2026/12/19 15:53:26 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ char	**free_args(char **stock)
 	free(stock);
 	return (NULL);
 }
+
 void	*ft_memset(void *s, int c, size_t n)
 {
 	size_t	i;

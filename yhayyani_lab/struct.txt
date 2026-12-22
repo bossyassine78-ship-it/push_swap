@@ -1,0 +1,31 @@
+push_swap/
+├── Makefile
+├── README.md
+├── main.c
+├── push_swap.h
+└── srcs/
+    ├── parsing/
+    │   ├── parse_flags.c      # --simple --medium --complex --adaptive --bench
+    │   ├── parse_numbers.c    # safe atoi, int limits, duplicates
+    │   └── split_args.c       # handles "3 2 1" given as one argument
+    ├── stack/
+    │   ├── stack_init.c       # new node, add back, free
+    │   ├── stack_utils.c      # is_sorted, position of an index
+    │   └── index.c            # replace values by ranks 0..n-1
+    ├── ops/
+    │   ├── swap.c             # sa sb ss
+    │   ├── push.c             # pa pb
+    │   ├── rotate.c           # ra rb rr
+    │   └── reverse_rotate.c   # rra rrb rrr
+    ├── sort/
+    │   ├── simple.c           # selection sort
+    │   ├── medium.c           # chunk sort
+    │   ├── complex.c          # radix LSD
+    │   └── adaptive.c
+    ├── metrics/
+    │   ├── disorder.c
+    │   └── bench.c
+    └── utils/
+        ├── error.c
+        ├── output.c           # putstr_fd, putnbr_fd using write
+        └── math.c             # integer sqrt, number of bits

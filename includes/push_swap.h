@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:17:27 by yael-hil          #+#    #+#             */
-/*   Updated: 2026/12/19 15:37:54 by yael-hil         ###   ########.fr       */
+/*   Created: 2026/12/16 16:17:27 by username          #+#    #+#             */
+/*   Updated: 2026/12/21 14:01:36 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,18 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+
+# define SA 0
+# define SB 1
+# define SS 2
+# define PA 3
+# define PB 4
+# define RA 5
+# define RB 6
+# define RR 7
+# define RRA 8
+# define RRB 9
+# define RRR 10
 
 typedef struct s_config
 {
@@ -38,10 +50,10 @@ typedef struct s_stack
 
 typedef struct s_data
 {
-	t_stack	a;
-	t_stack	b;
-	t_config config;
-	int		count[11];
+	t_stack		a;
+	t_stack		b;
+	t_config	config;
+	int			count[11];
 }	t_data;
 t_node	*new_node(int value);
 void	add_back(t_stack *stack, t_node *node);
