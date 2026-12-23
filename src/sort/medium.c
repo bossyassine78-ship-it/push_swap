@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int get_bucket_size(int n)
+static int sqrt(int n)
 {
     int i;
 
@@ -39,7 +39,7 @@ static void push_all_buckets(t_data *data)
 
     size = data->a.size;
     start = 0;
-    bucket_size = get_bucket_size(size);
+    bucket_size = sqrt(size);
     while (start < size)
     {
         end = start + bucket_size;
@@ -90,7 +90,6 @@ static void pull_bucket(t_data *data, int count)
         {
             rrb(data);
         }
-        
         count--;
     }
 }
@@ -99,7 +98,7 @@ static void pull_all_buckets(t_data *data)
     int bucket_size;
     int count;
 
-    bucket_size = get_bucket_size(data->b.size);
+    bucket_size = sqrt(data->b.size);
     
     while (data->b.size > 0)
     {
