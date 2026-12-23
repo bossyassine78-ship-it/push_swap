@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   reverse_rotate.c                                  :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
+/*   By: yhayyani <yhayyani@student.1337.ma>       #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/21 14:53:18 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/22 23:16:59 by yael-hil        ###   ########.fr        */
+/*   Created: 2026/12/21 14:53:18 by yhayyani         #+#    #+#              */
+/*   Updated: 2026/12/23 15:56:49 by yhayyani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	rrb(t_data *data)
 	print_op(data, RRB);
 }
 
-void	rrb(t_data *data)
+void	rrr(t_data *data)
 {
 	r_rotate_stack(&data->a);
 	r_rotate_stack(&data->b);

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   parse_args.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:08:05 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/17 16:31:43 by yael-hil        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   parse_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:08:05 by yael-hil          #+#    #+#             */
+/*   Updated: 2026/12/23 19:17:27 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,4 +75,21 @@ int	*atoi_stack(int argc, char **argv)
 		i++;
 	}
 	return (store);
+}
+
+int	*parse_input(char **argv, t_config *config, int *count)
+{
+	char	**args;
+	int		*stack_a;
+	int		start;
+
+	start = parse_flags(argv, config);
+	if (!start)
+		return (NULL);
+	args = normalize_args(&argv[start], count);
+	if (!args)
+		return (NULL);
+	stack_a = atoi_stack(*count, args);
+	free_args(args);
+	return (stack_a);
 }

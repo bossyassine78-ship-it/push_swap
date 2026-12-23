@@ -1,5 +1,16 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   complex.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: yhayyani <yhayyani@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/23 15:41:35 by yhayyani         #+#    #+#              */
+/*   Updated: 2026/12/23 15:55:56 by yhayyani        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "push_swap.h"
 
 static int	count_bits(int max_index)
 {
@@ -14,12 +25,10 @@ static int	count_bits(int max_index)
 	return (bits);
 }
 
-
-static int get_bit(int index, int bit_position)
+static int	get_bit(int index, int bit_position)
 {
-    return ((index >> bit_position) & 1);
+	return ((index >> bit_position) & 1);
 }
-
 
 static void	return_to_a(t_data *data)
 {
@@ -28,7 +37,6 @@ static void	return_to_a(t_data *data)
 		pa(data);
 	}
 }
-
 
 static void	radix_pass(t_data *data, int bit_position)
 {
@@ -51,7 +59,6 @@ static void	radix_pass(t_data *data, int bit_position)
 	}
 	return_to_a(data);
 }
-
 
 void	complex(t_data *data)
 {

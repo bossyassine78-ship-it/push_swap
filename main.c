@@ -1,71 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: yael-hil <yael-hil@student.1337.ma>       #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:08:18 by yael-hil         #+#    #+#              */
-/*   Updated: 2026/12/22 23:23:12 by yael-hil        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:08:18 by yael-hil          #+#    #+#             */
+/*   Updated: 2026/12/23 19:17:53 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	*parse_input(char **argv, t_config *config, int *count)
-{
-	char	**args;
-	int		*stack_a;
-	int		start;
-
-	start = parse_flags(argv, config);
-	if (!start)
-		return (NULL);
-	args = normalize_args(&argv[start], count);
-	if (!args)
-		return (NULL);
-	stack_a = atoi_stack(*count, args);
-	free_args(args);
-	return (stack_a);
-}
-
-static int	validate_numbers(int *stack, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		if (!is_duplicate(stack, stack[i], i, count))
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-static void	init_data(t_data *data)
-{
-	int	i;
-
-	i = 0;
-	data->a.head = NULL;
-	data->a.size = 0;
-	data->b.head = NULL;
-	data->b.size = 0;
-	data->config.strategy = 0;
-	data->config.bench = 0;
-	while (i < 11)
-	{
-		data->count[i] = 0;
-		i++;
-	}
-}
-
-static void	print_errors(int *value)
-{
-	free(value);
-	write(2, "Error\n", 6);
-}
 
 int	main(int argc, char **argv)
 {
@@ -73,25 +18,21 @@ int	main(int argc, char **argv)
 	int		count;
 	t_data	data;
 
-	init_data(&data);
 	if (argc == 1)
 		return (0);
+	init_data(&data);
 	value = parse_input(argv, &data.config, &count);
 	if (!value)
-	{
-		write(2, "Error\n", 6);
-		return (1);
-	}
-	if (!validate_numbers(value, count))
-	{
-		print_errors(value);
-		return (1);
-	}
-	if (!build_stack(&data.a, value, count))
-	{
-		print_errors(value);
-		return (1);
-	}
+		return (print_errors(NULL));
+	if (!validate_numbers(value, count)
+		|| !build_stack(&data.a, value, count))
+		return (print_errors(value));
+	data.disorder = compute_disorder(value, count);
 	free(value);
+	assign_index(&data.a);
+	run_sort(&data);
+	print_bench(&data);
 	free_stack(&data.a);
+	free_stack(&data.b);
+	return (0);
 }
