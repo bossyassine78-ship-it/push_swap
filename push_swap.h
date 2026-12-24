@@ -6,7 +6,7 @@
 /*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 16:21:53 by yael-hil          #+#    #+#             */
-/*   Updated: 2026/12/23 19:20:31 by yael-hil         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:58:17 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,6 +138,7 @@ void	pull_all_buckets(t_data *data, int size);
 /* Sorting - Strategy selection */
 
 void	run_sort(t_data *data);
+void	sort_small(t_data *data);
 
 /* Benchmark */
 
