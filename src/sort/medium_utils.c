@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	find_max_position(t_stack *stack, int count)
+static int	find_max_position(t_stack *stack, int count, int offset)
 {
 	t_node	*node;
 	int		max_index;
@@ -20,6 +20,8 @@ static int	find_max_position(t_stack *stack, int count)
 	int		i;
 
 	node = stack->head;
+	while (offset-- > 0)
+		node = node->prev;
 	max_index = node->index;
 	max = 0;
 	i = 0;
@@ -38,18 +40,24 @@ static int	find_max_position(t_stack *stack, int count)
 
 static void	pull_bucket(t_data *data, int count)
 {
-	int	max;
-	int	i;
+	int	offset;
+	int	target;
 
-	while (count)
+	offset = 0;
+	while (count > 0)
 	{
-		max = find_max_position(&data->b, count);
-		i = max;
-		while (max--)
+		target = find_max_position(&data->b, count, offset);
+		while (offset < target)
+		{
 			rb(data);
-		pa(data);
-		while (i--)
+			offset++;
+		}
+		while (offset > target)
+		{
 			rrb(data);
+			offset--;
+		}
+		pa(data);
 		count--;
 	}
 }
