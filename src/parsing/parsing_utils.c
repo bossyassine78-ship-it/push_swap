@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   parsing_utils.c                                   :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:08:11 by username         #+#    #+#              */
-/*   Updated: 2026/12/19 15:53:26 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   parse_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:08:05 by yael-hil          #+#    #+#             */
+/*   Updated: 2026/12/23 19:17:27 by yael-hil         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 	const unsigned char	*ss2;
 
 	i = 0;
-	ss1 = (const unsigned char *) s1;
-	ss2 = (const unsigned char *) s2;
+	ss1 = (const unsigned char *)s1;
+	ss2 = (const unsigned char *)s2;
 	while (i < n)
 	{
 		if (s1[i] != s2[i] || !s1[i] || !s2[i])
@@ -54,17 +54,4 @@ char	**free_args(char **stock)
 	}
 	free(stock);
 	return (NULL);
-}
-
-void	*ft_memset(void *s, int c, size_t n)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < n)
-	{
-		((unsigned char *) s)[i] = (unsigned char) c;
-		i++;
-	}
-	return (s);
 }

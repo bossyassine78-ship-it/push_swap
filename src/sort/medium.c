@@ -17,7 +17,7 @@ static int	ft_sqrt(int n)
 	int	i;
 
 	i = 1;
-	while ((long) i * i < n)
+	while ((long)i * i < n)
 		i++;
 	return (i);
 }

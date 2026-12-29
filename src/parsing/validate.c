@@ -12,28 +12,21 @@
 
 #include "push_swap.h"
 
-int	is_duplicate(int *stack, int number, int index, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		if (i != index && stack[i] == number)
-			return (0);
-		i++;
-	}
-	return (1);
-}
 int	validate_numbers(int *stack, int count)
 {
 	int	i;
+	int	j;
 
 	i = 0;
-	while (i < count)
+	while (i < count - 1)
 	{
-		if (!is_duplicate(stack, stack[i], i, count))
-			return (0);
+		j = i + 1;
+		while (j < count)
+		{
+			if (stack[i] == stack[j])
+				return (0);
+			j++;
+		}
 		i++;
 	}
 	return (1);

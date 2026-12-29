@@ -49,7 +49,6 @@ int	build_stack(t_stack *stack, int *value, int count)
 	t_node	*node;
 
 	i = 0;
-	node = NULL;
 	while (i < count)
 	{
 		node = new_node(value[i]);

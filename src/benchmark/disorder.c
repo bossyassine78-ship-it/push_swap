@@ -42,6 +42,6 @@ double	compute_disorder(int *value, int count)
 	if (count < 2)
 		return (0.0);
 	mistakes = count_inversions(value, count);
-	comparison = (long) count * (count - 1) / 2;
-	return ((double) mistakes / comparison);
+	comparison = (long)count * (count - 1) / 2;
+	return ((double)mistakes / comparison);
 }

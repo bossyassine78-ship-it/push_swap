@@ -12,19 +12,34 @@
 
 #include "push_swap.h"
 
-static int	set_flag(unsigned int stock, t_config *config)
+static int	is_valid(char const *argv)
 {
-	if (stock == 5)
+	if (!ft_strncmp(argv, "--simple", 9))
+		return (SIMPLE);
+	if (!ft_strncmp(argv, "--medium", 9))
+		return (MEDIUM);
+	if (!ft_strncmp(argv, "--complex", 10))
+		return (COMPLEX);
+	if (!ft_strncmp(argv, "--adaptive", 11))
+		return (ADAPTIVE);
+	if (!ft_strncmp(argv, "--bench", 8))
+		return (BENCH);
+	return (INVALID);
+}
+
+static int	set_flag(unsigned int flag, t_config *config)
+{
+	if (flag == BENCH)
 	{
 		if (config->bench == 1)
 			return (0);
 		config->bench = 1;
 	}
-	else if (stock > 0)
+	else if (flag > 0)
 	{
 		if (config->strategy != 0)
 			return (0);
-		config->strategy = stock;
+		config->strategy = flag;
 	}
 	return (1);
 }
@@ -32,34 +47,19 @@ static int	set_flag(unsigned int stock, t_config *config)
 int	parse_flags(char **argv, t_config *config)
 {
 	unsigned int	i;
-	unsigned int	stock;
+	unsigned int	flag;
 
 	i = 1;
 	while (argv[i])
 	{
-		stock = is_valid(argv[i]);
-		if (stock == 0)
+		flag = is_valid(argv[i]);
+		if (flag == INVALID)
 			break ;
-		if (!set_flag(stock, config))
+		if (!set_flag(flag, config))
 			return (0);
 		i++;
 	}
-	if (config->strategy == 0)
-		config->strategy = 4;
+	if (!config->strategy)
+		config->strategy = ADAPTIVE;
 	return (i);
-}
-
-int	is_valid(char const *argv)
-{
-	if (!ft_strncmp(argv, "--simple", 9))
-		return (1);
-	else if (!ft_strncmp(argv, "--medium", 9))
-		return (2);
-	else if (!ft_strncmp(argv, "--complex", 10))
-		return (3);
-	else if (!ft_strncmp(argv, "--adaptive", 11))
-		return (4);
-	else if (!ft_strncmp(argv, "--bench", 8))
-		return (5);
-	return (0);
 }

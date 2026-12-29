@@ -33,8 +33,7 @@ void	print_strategy(t_data *data)
 
 void	print_counts(t_data *data)
 {
-	static const char	*names[11] = {
-		"sa: ", "sb: ", "ss: ", "pa: ", "pb: ",
+	static const char	*names[11] = {"sa: ", "sb: ", "ss: ", "pa: ", "pb: ",
 		"ra: ", "rb: ", "rr: ", "rra: ", "rrb: ", "rrr: "};
 	int					i;
 

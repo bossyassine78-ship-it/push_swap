@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
+/*                                                       :::      ::::::::    */
 /*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: yael-hil <yael-hil@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 16:08:18 by yael-hil          #+#    #+#             */
-/*   Updated: 2026/12/23 19:17:53 by yael-hil         ###   ########.fr       */
+/*                                                   +:+ +:+         +:+      */
+/*   By: yhayyani <yhayyani@student.1337.ma>       #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/16 16:08:18 by yhayyani         #+#    #+#              */
+/*   Updated: 2026/12/26 04:34:01 by yhayyani        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ int	main(int argc, char **argv)
 	value = parse_input(argv, &data.config, &count);
 	if (!value)
 		return (print_errors(NULL));
-	if (!validate_numbers(value, count)
-		|| !build_stack(&data.a, value, count))
+	if (!validate_numbers(value, count) || !build_stack(&data.a, value, count))
 		return (print_errors(value));
 	data.disorder = compute_disorder(value, count);
 	free(value);

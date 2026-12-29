@@ -1,74 +1,125 @@
-*This project has been created as part of the 42 curriculum by yael-hil.*
+*This project has been created as part of the 42 curriculum by yael-hil, yhayyani.*
 
 # push_swap
 
-Sort a list of distinct integers using two stacks and eleven allowed operations.
-The program prints the moves needed to put the smallest value on top of A
-and leave B empty.
+## Description
 
-## Build and run
+`push_swap` sorts a list of distinct integers using two stacks, `a` and `b`, and
+a limited set of operations (`sa sb ss pa pb ra rb rr rra rrb rrr`). It prints
+the operations that sort stack `a` in ascending order, smallest on top. The goal
+is to keep that list short and to compare algorithms of different complexity,
+counted in push_swap operations.
 
-A C compiler and Make are enough. Run these commands from the project root.
-
-```sh
-make
-./push_swap --simple 3 1 2
-./push_swap --medium "8 7 6" 5 "4 3 2 1"
-./push_swap --complex 42 -7 0 5
-./push_swap --bench --adaptive 3 1 2 > moves.txt
-```
-
-The first command after `make` prints `ra`, `pb`, then `pa`. Read each stack from left to right, starting at its top.
-
-| Move | A | B | What changed |
-| --- | --- | --- | --- |
-| Start | 3 1 2 | empty | The minimum is one position away. |
-| `ra` | 1 2 3 | empty | Move 3 to the bottom of A. |
-| `pb` | 2 3 | 1 | Save the minimum in B. The rest of A is sorted. |
-| `pa` | 1 2 3 | empty | Restore 1 on top of A. |
-
-This trace also shows a possible improvement. A is already sorted after the first rotation, but this version finishes the extraction.
-
-## Choosing a strategy
-
-Place at most one strategy flag and one optional `--bench` before the numbers.
-The input can mix quoted groups and separate integers. Duplicates, invalid tokens
-and values outside the signed 32-bit range are rejected with `Error` on stderr.
-An already sorted list produces no moves.
-
-| Flag | How it works | Move bound |
-| --- | --- | --- |
-| [`--simple`](src/sort/simple.c) | Bring each minimum to the top by the shorter rotation, push to B, then restore. | O(n²) |
-| [`--medium`](src/sort/medium.c) | Group ranks into buckets of size ceil(√n), then return the largest ranks first. | O(n√n) |
-| [`--complex`](src/sort/complex.c) | Binary radix sort on ranks, starting with the least significant bit. | O(n log n) |
-| [`--adaptive`](src/sort/adaptive.c) (default) | Select one of the above using the initial disorder. | Depends on selection |
-
-[Disorder](src/benchmark/disorder.c) is the fraction of pairs that are out of order.
-In `3 1 2`, two of the three pairs are inverted, so disorder is 66.67%.
-Below 20% the program selects simple, from 20% up to 50% exclusive it selects
-medium, and from 50% it selects complex.
-
-These bounds count **stack moves**. Duplicate detection, inversion counting and
-[rank assignment](src/stack/indexing.c) each use quadratic scans in this implementation.
-
-## Comparing moves
+## Instructions
 
 ```sh
-for strategy in simple medium complex adaptive
-do
-    ./push_swap --bench --"$strategy" 8 7 6 5 4 3 2 1 > /dev/null
-done
+make                 # also: make clean, make fclean, make re
+./push_swap [--simple | --medium | --complex | --adaptive] [--bench] numbers...
 ```
 
-Moves go to stdout. The benchmark sends disorder, strategy, total moves and
-per-operation counts to stderr, so redirecting stdout keeps the report visible.
+```sh
+./push_swap 2 1 3 6 5 8
+./push_swap --complex "4 67 3 87 23"
+./push_swap --bench 4 67 3 87 23 2> bench.txt
+```
 
-## Following the code
+- Flags go before the numbers. `--adaptive` is the default.
+- `--bench` writes the disorder, strategy, total and per-operation counts to
+  `stderr`. The operations stay on `stdout`.
+- Invalid input (not an integer, out of `int` range, duplicate, repeated flag)
+  prints `Error` to `stderr`.
+- An already sorted list prints no operations.
 
-1. [main.c](main.c) parses the input, validates it and builds A.
-2. [push_swap.h](push_swap.h) defines the shared `t_data` and circular doubly linked stacks. The tail is `head->prev`.
-3. Values get ranks. For example, `42 -7 0 5` becomes `3 0 1 2` without losing the original values.
-4. [run_sort](src/sort/adaptive.c) selects a strategy. Each operation updates the stacks and [records the move](src/operations/print_op.c).
-5. The program prints the optional benchmark and frees both stacks.
+## Algorithms
 
-Use `make clean` for object files, `make fclean` for a full cleanup and `make re` to rebuild.
+Values are first replaced by their rank (0 to n-1), so negative numbers need no
+special handling. Numbers are stored in a circular doubly linked list, so a
+rotation only moves the head pointer.
+
+### Simple: minimum extraction, O(n^2)
+
+Rotate the smallest element to the top by the shorter direction, push it to `b`,
+repeat until `a` is sorted, then push everything back. Each of the n extractions
+costs at most n/2 rotations plus two pushes, so O(n^2). It was chosen because it
+is easy to verify and stops early on nearly sorted input.
+
+### Medium: rank buckets, O(n sqrt(n))
+
+Ranks are split into about sqrt(n) buckets of about sqrt(n) values. For each
+bucket, `a` is rotated and the bucket's values are pushed to `b`: at most one
+turn of `a` per bucket, so O(n sqrt(n)) in total. Then the largest remaining
+value of the top bucket in `b` is rotated up, pushed to `a`, and the rotation is
+undone. Each value costs O(sqrt(n)), so this phase is also O(n sqrt(n)).
+
+### Complex: binary LSD radix sort, O(n log n)
+
+For each bit of the rank, from the lowest, values with a 0 go to `b` and values
+with a 1 rotate to the bottom of `a`, then `b` is pushed back. There are
+ceil(log2(n)) passes of at most 2n operations, so O(n log n). The operation count
+depends only on n, except that it stops as soon as `a` is sorted.
+
+### Adaptive
+
+Disorder is the share of pairs that are in the wrong order, measured before any
+move.
+
+| Condition                | Method             | Operations |
+|--------------------------|--------------------|------------|
+| n <= 5                   | small sort         | at most 10 |
+| disorder < 0.2, n <= 100 | minimum extraction | O(n^2)     |
+| disorder < 0.2, n > 100  | rank buckets       | O(n sqrt(n)), within O(n^2) |
+| 0.2 <= disorder < 0.5    | rank buckets       | O(n sqrt(n)) |
+| disorder >= 0.5          | radix sort         | O(n log n) |
+
+The thresholds are the regimes required by the subject. With low disorder, the
+input may become sorted early, so the simple method can finish quickly. On large
+lists this is not reliable (about 19,000 operations for 500 numbers with
+disorder near 0.19), so above 100 numbers rank buckets are used instead. Their
+O(n sqrt(n)) bound is within the O(n^2) limit of this regime.
+
+The small sort pushes the minimum to `b` until three values remain, orders those
+three with at most two operations, and pushes back. Its cost has a fixed upper
+bound, so it fits every regime. It exists to meet the limits for 3 and 5 numbers.
+
+In  `--bench` output, the complexity shown for Adaptive follows the disorder
+regime.
+
+### Space
+
+Every strategy uses the n nodes of the input, shared between `a` and `b`, so
+O(n) space. Computing disorder and ranks takes O(n^2) CPU time but produces no
+operations.
+
+### Measured operation counts (random input, default mode)
+
+| Numbers | Runs     | Average | Worst seen |
+|---------|----------|---------|------------|
+| 3       | all      |         | 2          |
+| 5       | all      |         | 10         |
+| 100     | 500      | 961     | 1084       |
+| 500     | 200      | 7442    | 8320       |
+
+The worst `--medium` result on 500 numbers in 3,000 random runs was 8,432.
+
+## Contributions
+
+Based on the repository history:
+
+- **yael-hil**: argument and flag parsing, error handling, stack structure and
+  indexing,adabtive, most of the stack operations, disorder metric, benchmark mode,
+  `main`, Makefile.
+- **yhayyani**: simple, medium and complex sorting algorithms, adjustments to the
+  stack operations.
+
+## Resources
+
+- The push_swap subject (version 1.3)
+- https://en.wikipedia.org/wiki/Big_O_notation
+- https://en.wikipedia.org/wiki/Selection_sort
+- https://en.wikipedia.org/wiki/Bucket_sort
+- https://en.wikipedia.org/wiki/Radix_sort
+
+### Use of AI
+
+An AI assistant (Claude) reviewed the project against the subject and:
+- tested the program and drafted this README;

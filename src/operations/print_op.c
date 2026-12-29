@@ -14,8 +14,7 @@
 
 void	print_op(t_data *data, int op)
 {
-	static const char	*names[11] = {
-		"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
+	static const char	*names[11] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
 		"ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
 	int					len;
 
