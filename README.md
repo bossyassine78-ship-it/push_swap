@@ -30,6 +30,17 @@ make                 # also: make clean, make fclean, make re
   prints `Error` to `stderr`.
 - An already sorted list prints no operations.
 
+### Benchmark example
+
+```sh
+./push_swap --bench "2 1" 3
+```
+
+The parser reads `2 1 3`. Only one of the three pairs is out of order
+(`2` before `1`), so the disorder is `33.33%`. One swap sorts the stack.
+The program prints `sa` to `stdout` and reports `total_ops: 1` on `stderr`.
+Add `> /dev/null` to see only the benchmark.
+
 ## Algorithms
 
 Values are first replaced by their rank (0 to n-1), so negative numbers need no
@@ -47,9 +58,10 @@ is easy to verify and stops early on nearly sorted input.
 
 Ranks are split into about sqrt(n) buckets of about sqrt(n) values. For each
 bucket, `a` is rotated and the bucket's values are pushed to `b`: at most one
-turn of `a` per bucket, so O(n sqrt(n)) in total. Then the largest remaining
-value of the top bucket in `b` is rotated up, pushed to `a`, and the rotation is
-undone. Each value costs O(sqrt(n)), so this phase is also O(n sqrt(n)).
+turn of `a` per bucket, so O(n sqrt(n)) in total. To rebuild `a`, the program
+rotates `b` to the largest remaining rank in the current bucket and pushes it
+to `a`. It tracks the offset to avoid undoing each rotation after a push.
+Each value costs O(sqrt(n)), so this phase is also O(n sqrt(n)).
 
 ### Complex: binary LSD radix sort, O(n log n)
 
@@ -81,7 +93,7 @@ The small sort pushes the minimum to `b` until three values remain, orders those
 three with at most two operations, and pushes back. Its cost has a fixed upper
 bound, so it fits every regime. It exists to meet the limits for 3 and 5 numbers.
 
-In  `--bench` output, the complexity shown for Adaptive follows the disorder
+In `--bench` output, the complexity shown for Adaptive follows the disorder
 regime.
 
 ### Space
@@ -103,13 +115,13 @@ The worst `--medium` result on 500 numbers in 3,000 random runs was 8,432.
 
 ## Contributions
 
-Based on the repository history:
-
-- **yael-hil**: argument and flag parsing, error handling, stack structure and
-  indexing,adabtive, most of the stack operations, disorder metric, benchmark mode,
-  `main`, Makefile.
-- **yhayyani**: simple, medium and complex sorting algorithms, adjustments to the
-  stack operations.
+- **yael-hil** handled argument and flag parsing, input validation, stack setup,
+  indexing, the disorder calculation, and benchmark reporting. He also worked
+  on `main` and the Makefile and added the benchmark example above.
+- **yhayyani** implemented the simple, medium, and complex sorting algorithms
+  and wrote the first version of this README.
+- **Both** worked on stack operations and integrated the sorting strategies
+  into the program's adaptive mode.
 
 ## Resources
 
@@ -121,5 +133,7 @@ Based on the repository history:
 
 ### Use of AI
 
-An AI assistant (Claude) reviewed the project against the subject and:
-- tested the program and drafted this README;
+- **yael-hil** used ChatGPT to review parsing edge cases, check the disorder
+  calculation and operation counts, and help document the benchmark example.
+- **yhayyani** used Claude to review the project against the subject, test the
+  program, and draft the initial README.
