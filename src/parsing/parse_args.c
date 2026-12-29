@@ -18,7 +18,7 @@ static int	atoi_result(char const *nptr, int sign, int *number)
 	unsigned int	limit;
 	long			total;
 
-	limit = MAX_INT + (sign == -1);
+	limit = 2147483647U + (sign == -1);
 	i = 0;
 	total = 0;
 	while (nptr[i] >= '0' && nptr[i] <= '9')
