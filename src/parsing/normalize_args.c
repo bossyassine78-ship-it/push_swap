@@ -19,7 +19,7 @@ static int	is_space(char c)
 	return (0);
 }
 
-static int	count_word(const char *s)
+static int	count_words(const char *s)
 {
 	int	i;
 	int	count;
@@ -48,7 +48,7 @@ static int	count_tokens(char **argv)
 	word = 0;
 	while (argv[i])
 	{
-		tmp = count_word(argv[i]);
+		tmp = count_words(argv[i]);
 		if (!tmp)
 			return (0);
 		word += tmp;
