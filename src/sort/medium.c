@@ -39,16 +39,14 @@ static void	push_bucket(t_data *data, int start, int end)
 	}
 }
 
-static void	push_all_buckets(t_data *data)
+static void	push_all_buckets(t_data *data, int bucket_size)
 {
 	int	size;
-	int	bucket_size;
 	int	start;
 	int	end;
 
 	size = data->a.size;
 	start = 0;
-	bucket_size = ft_sqrt(size);
 	while (start < size)
 	{
 		end = start + bucket_size;
@@ -66,6 +64,6 @@ void	meduim(t_data *data)
 	if (data->a.size <= 1)
 		return ;
 	bucket_size = ft_sqrt(data->a.size);
-	push_all_buckets(data);
+	push_all_buckets(data, bucket_size);
 	pull_all_buckets(data, bucket_size);
 }
