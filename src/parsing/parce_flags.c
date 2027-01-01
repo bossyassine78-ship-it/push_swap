@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	is_valid(char const *argv)
+static int	flag_from_arg(char const *argv)
 {
 	if (!ft_strncmp(argv, "--simple", 9))
 		return (SIMPLE);
@@ -52,7 +52,7 @@ int	parse_flags(char **argv, t_config *config)
 	i = 1;
 	while (argv[i])
 	{
-		flag = is_valid(argv[i]);
+		flag = flag_from_arg(argv[i]);
 		if (flag == INVALID)
 			break ;
 		if (!set_flag(flag, config))
